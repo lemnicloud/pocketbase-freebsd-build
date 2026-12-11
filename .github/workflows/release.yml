@@ -80,6 +80,7 @@ jobs:
               -f Containerfile \
               .
             test -f out/pocketbase
+            test -f out/LICENSE.md
             file out/pocketbase
 
             name="pocketbase-v${version}-freebsd-amd64"
@@ -87,6 +88,8 @@ jobs:
             mkdir "${staging}/${name}"
             cp out/pocketbase "${staging}/${name}/pocketbase"
             chmod 755 "${staging}/${name}/pocketbase"
+            cp out/LICENSE.md "${staging}/${name}/LICENSE.md"
+            chmod 644 "${staging}/${name}/LICENSE.md"
             tar -cf "${staging}/archive.tar" -C "${staging}" "${name}"
             zstd -T0 -q -o "dist/${name}.tar.zst" "${staging}/archive.tar"
             rm -rf "${staging}" out

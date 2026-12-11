@@ -17,7 +17,8 @@ RUN set -ex; \
       env ASSUME_ALWAYS_YES=yes pkg install -y git; \
       mkdir -p /app; \
       env CGO_ENABLED=0 GOPRIVATE=ganigeorgiev.com go install -ldflags "-s -w" ganigeorgiev.com/pocketbase/pocketbase/examples/base@${VERSION}; \
-      mv /app/base /app/pocketbase
+      mv /app/base /app/pocketbase; \
+      install -m 644 "$(go env GOMODCACHE)/ganigeorgiev.com/pocketbase/pocketbase@${VERSION}/LICENSE.md" /app/LICENSE.md
 
 # podman build --target output -o type=local,dest=./out
 FROM scratch AS output
